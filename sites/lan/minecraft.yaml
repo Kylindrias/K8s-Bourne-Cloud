@@ -5,7 +5,7 @@ metadata:
   namespace: minecraft
 spec:
   ports:
-    - port: 19132
+    - port: 7551
       protocol: UDP
 ---
 apiVersion: v1
@@ -17,7 +17,7 @@ subsets:
   - addresses:
       - ip: 10.105.20.40
     ports:
-      - port: 19132
+      - port: 7551
         protocol: UDP
 ---
 apiVersion: traefik.io/v1alpha1
@@ -30,4 +30,4 @@ spec:
   routes:
     - services:
         - name: minecraft-dmz
-          port: 19132
+          port: 7551
