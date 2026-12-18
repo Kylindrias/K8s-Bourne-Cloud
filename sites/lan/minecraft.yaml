@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: minecraft-dmz
+  namespace: minecraft
+spec:
+  ports:
+    - port: 19132
+      protocol: UDP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: minecraft-dmz
+  namespace: minecraft
+subsets:
+  - addresses:
+      - ip: 10.105.20.40
+    ports:
+      - port: 19132
+        protocol: UDP
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRouteUDP
+metadata:
+  name: minecraft-dmz
+  namespace: minecraft
+spec:
+  entryPoints: [bedrock]
+  routes:
+    - services:
+        - name: minecraft-dmz
+          port: 19132
