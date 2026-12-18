@@ -21,6 +21,7 @@ spec:
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.rtmp.address=:1935"
+      - "--entrypoints.bedrock.udp.timeout=60s"
     deployment:
       kind: DaemonSet
       hostNetwork: true
@@ -46,6 +47,11 @@ spec:
         port: 1935
         hostPort: 1935
         protocol: TCP
+      bedrock:
+        port: 19132
+        hostPort: 19132
+        protocol: UDP
+        expose: false
     persistence: {}
     service:
       enabled: true
