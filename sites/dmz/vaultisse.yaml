@@ -1,0 +1,47 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vaultisse-tls
+  namespace: vaultisse
+spec:
+  secretName: vaultisse-tls-cert
+  issuerRef:
+    name: letsencrypt-http
+    kind: ClusterIssuer
+  dnsNames:
+    - library.bourne.cloud
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: vaultisse-http
+  namespace: vaultisse
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`library.bourne.cloud`)
+      kind: Rule
+      middlewares:
+        - name: redirect-to-https
+          namespace: traefik
+      services:
+        - name: vaultisse
+          port: 3000
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: vaultisse-https
+  namespace: vaultisse
+spec:
+  entryPoints:
+    - websecure
+  tls:
+    secretName: vaultisse-tls-cert
+  routes:
+    - match: Host(`library.bourne.cloud`)
+      kind: Rule
+      services:
+        - name: vaultisse
+          port: 3000

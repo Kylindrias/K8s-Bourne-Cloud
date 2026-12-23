@@ -6,6 +6,7 @@ resources:
   - ghost
   - karakeep
   - odoo
+  - vaultisse 
 # - rackpeek
 #  - focalboard
 #  - romm

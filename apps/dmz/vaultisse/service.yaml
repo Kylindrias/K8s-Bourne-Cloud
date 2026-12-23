@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vaultisse
+  namespace: vaultisse
+spec:
+  selector:
+    app: vaultisse
+  ports:
+    - name: http
+      port: 3000

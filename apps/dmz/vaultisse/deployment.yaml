@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vaultisse
+  namespace: vaultisse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vaultisse
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: vaultisse
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: vaultisse
+          image: ghcr.io/albertamat/vaultisse:1.3.12
+          ports:
+            - { name: http, containerPort: 3000 }
+          env:
+            - { name: API_PORT, value: "3000" }
+            - { name: TRUST_PROXY, value: "true" }       # Traefik is in front
+            - { name: ALLOW_DEV_AUTH, value: "false" }   # never true: bypasses login
+            - { name: DEMO_MODE, value: "false" }
+            - { name: LOGGER_PATH, value: /app/logs }
+            - { name: FRONT_END_URL, value: "https://library.bourne.cloud" }
+            # open sign-up while you create the family accounts; flip to "true" afterwards
+            - { name: REGISTRATION_REQUIRES_APPROVAL, value: "false" }
+            - { name: DB_HOST,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: host } } }
+            - { name: DB_PORT,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: port } } }
+            - { name: DB_NAME,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: dbname } } }
+            - { name: DB_USER,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: username } } }
+            - { name: DB_PASSWORD, valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: password } } }
+            - { name: JWT_SECRET,  valueFrom: { secretKeyRef: { name: vaultisse-app, key: JWT_SECRET } } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile: { type: RuntimeDefault }
+          startupProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: logs, mountPath: /app/logs }
+      volumes:
+        - name: logs
+          emptyDir: {}

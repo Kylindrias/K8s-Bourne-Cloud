@@ -1,0 +1,44 @@
+# Loads Vaultisse's schema into the CNPG database once. Idempotent: does nothing if
+# the tables already exist. Connects as the database owner, so the app owns its tables.
+# Don't rename or edit this Job after it has run (Jobs are immutable); a new
+# release's schema changes are applied by the upgrade files, not by this Job.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vaultisse-schema
+  namespace: vaultisse
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: schema
+          image: ghcr.io/cloudnative-pg/postgresql:16
+          command:
+            - bash
+            - -c
+            - |
+              set -eu
+              export PGSSLMODE=prefer
+              until pg_isready -q -h "$PGHOST" -p "$PGPORT"; do echo waiting for db; sleep 3; done
+              if [ "$(psql -X -Atq -v ON_ERROR_STOP=1 -c "select to_regclass('public.users') is not null")" = "t" ]; then
+                echo "schema already present"
+              else
+                psql -X -q -v ON_ERROR_STOP=1 -1 -f /schema/databaseSchema.sql
+                echo "schema loaded"
+              fi
+          env:
+            - { name: PGHOST,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: host } } }
+            - { name: PGPORT,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: port } } }
+            - { name: PGDATABASE, valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: dbname } } }
+            - { name: PGUSER,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: username } } }
+            - { name: PGPASSWORD, valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: password } } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile: { type: RuntimeDefault }
+          volumeMounts:
+            - { name: schema, mountPath: /schema, readOnly: true }
+      volumes:
+        - name: schema
+          configMap: { name: vaultisse-schema }
