@@ -31,7 +31,7 @@ spec:
             # open sign-up while you create the family accounts; flip to "true" afterwards
             - { name: REGISTRATION_REQUIRES_APPROVAL, value: "true" }
             - { name: ADMIN_ENABLED, value: "true" }
-            - { name: ADMIN_URL, value: "http://localhost:3001" }
+            - { name: ADMIN_URL, value: "https://admin.library.bourne.cloud" }
             - { name: DB_HOST,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: host } } }
             - { name: DB_PORT,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: port } } }
             - { name: DB_NAME,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: dbname } } }
