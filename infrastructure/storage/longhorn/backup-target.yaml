@@ -1,11 +1,14 @@
-apiVersion: longhorn.io/v1beta2
-kind: BackupTarget
-metadata:
-  name: default
-  namespace: longhorn-system
-spec:
-  backupTargetURL: nfs://192.168.1.10:/mnt/storage-zfs/k8s-longhorn-backup
-  pollInterval: 3m0s
+# apiVersion: longhorn.io/v1beta2
+# kind: BackupTarget
+# metadata:
+#   name: default
+#   namespace: longhorn-system
+# spec:
+#   backupTargetURL: nfs://192.168.1.10:/mnt/storage-zfs/k8s-longhorn-backup
+#   pollInterval: 3m0s
+
+
+
 
 # apiVersion: v1
 # kind: ConfigMap

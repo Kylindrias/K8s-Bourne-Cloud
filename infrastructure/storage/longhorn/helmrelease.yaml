@@ -15,8 +15,14 @@ spec:
   interval: 1m0s
   # Turn off default disk
   values:
-    defaultSettings:
+    defaultBackupStore:
       backupTarget: nfs://192.168.1.10:/mnt/storage-zfs/k8s-longhorn-backup
+      pollInterval: 180
+
+
+#  values:
+#    defaultSettings:
+#      backupTarget: nfs://192.168.1.10:/mnt/storage-zfs/k8s-longhorn-backup
 
 ### Use this to separate worker/CP nodes for Longhorn storage. No need to use now with untainted CPs.
     #   createDefaultDiskLabeledNodes: true
