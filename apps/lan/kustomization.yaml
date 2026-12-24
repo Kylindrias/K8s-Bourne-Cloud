@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - uptime-kuma
   - homarr
- # - kubernetes-dashboard
+ # - kubernetes-dashboard - Deprecated. Replace with Headlamp.
   - ntfy
   - n8n
   - open-webui
