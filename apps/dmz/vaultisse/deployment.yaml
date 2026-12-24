@@ -41,7 +41,7 @@ spec:
             - { name: JWT_SECRET,  valueFrom: { secretKeyRef: { name: vaultisse-app, key: JWT_SECRET } } }
             - { name: SETTINGS_ENCRYPTION_KEY, valueFrom: { secretKeyRef: { name: vaultisse-app, key: SETTINGS_ENCRYPTION_KEY } } }
             - { name: GOOGLE_BOOKS_API_KEY, valueFrom: { secretKeyRef: { name: vaultisse-app, key: GOOGLE_BOOKS_API_KEY } } }
-            - { name: HARDCOVER_API_KEY, valueFrom: { secretKeyRef: { name: vaultisse-app, key: HARDCOVER_API_KEY } } }
+            - { name: LIBRARYTHING_API_KEY, valueFrom: { secretKeyRef: { name: vaultisse-app, key: LIBRARYTHING_API_KEY } } }
           securityContext:
             allowPrivilegeEscalation: false
             seccompProfile: { type: RuntimeDefault }
