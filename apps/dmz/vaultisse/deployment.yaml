@@ -29,7 +29,7 @@ spec:
             - { name: LOGGER_PATH, value: /app/logs }
             - { name: FRONT_END_URL, value: "https://library.bourne.cloud" }
             # open sign-up while you create the family accounts; flip to "true" afterwards
-            - { name: REGISTRATION_REQUIRES_APPROVAL, value: "false" }
+            - { name: REGISTRATION_REQUIRES_APPROVAL, value: "true" }
             - { name: DB_HOST,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: host } } }
             - { name: DB_PORT,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: port } } }
             - { name: DB_NAME,     valueFrom: { secretKeyRef: { name: vaultisse-db-app, key: dbname } } }
